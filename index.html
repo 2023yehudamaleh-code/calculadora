@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ENCABEZADO -->
+    <header>
+        <button class="icon-btn" onclick="toggleMenu()">☰</button>
+        <h1>Calculadora Científica</h1>
+        <button class="icon-btn" onclick="mostrarHistorial()">◷</button>
+    </header>
+
+    <!-- PANTALLA -->
+    <section class="display">
+        <div class="modo">DEG</div>
+        <div id="expression">0</div>
+        <div id="result"></div>
+    </section>
+
+    <!-- MODOS DE ÁNGULO -->
+    <div class="angle-modes">
+        <button class="active" onclick="setAngleMode('DEG', this)">DEG</button>
+        <button onclick="setAngleMode('RAD', this)">RAD</button>
+        <button onclick="setAngleMode('GRAD', this)">GRAD</button>
+        <button onclick="toggleScientific()">F-E</button>
+    </div>
+
+    <!-- BOTONES CIENTÍFICOS -->
+    <section class="scientific-buttons">
+
+        <button class="special" onclick="addToExpression('')">SHIFT</button>
+        <button class="alpha" onclick="addToExpression('')">ALPHA</button>
+        <button onclick="inverse()">x⁻¹</button>
+        <button onclick="combination()">nCr</button>
+        <button onclick="toggleScientific()">MENU</button>
+
+        <button onclick="scientific('sin')">sin</button>
+        <button onclick="scientific('cos')">cos</button>
+        <button onclick="scientific('tan')">tan</button>
+        <button onclick="scientific('log')">log</button>
+        <button onclick="scientific('ln')">ln</button>
+
+        <button onclick="scientific('square')">x²</button>
+        <button onclick="scientific('power')">xʸ</button>
+        <button onclick="scientific('sqrt')">√</button>
+        <button onclick="addToExpression('π')">π</button>
+        <button onclick="addToExpression('e')">e</button>
+
+        <button onclick="addToExpression('(')">(</button>
+        <button onclick="addToExpression(')')">)</button>
+        <button onclick="addToExpression('%')">%</button>
+        <button onclick="addToExpression('−')">±</button>
+        <button class="clear" onclick="clearCalculator()">C</button>
+
+    </section>
+
+    <!-- TECLADO -->
+    <section class="keypad">
+
+        <button onclick="addToExpression('7')">7</button>
+        <button onclick="addToExpression('8')">8</button>
+        <button onclick="addToExpression('9')">9</button>
+        <button class="operator" onclick="addToExpression('÷')">÷</button>
+
+        <button onclick="addToExpression('4')">4</button>
+        <button onclick="addToExpression('5')">5</button>
+        <button onclick="addToExpression('6')">6</button>
+        <button class="operator" onclick="addToExpression('×')">×</button>
+
+        <button onclick="addToExpression('1')">1</button>
+        <button onclick="addToExpression('2')">2</button>
+        <button onclick="addToExpression('3')">3</button>
+        <button class="operator" onclick="addToExpression('−')">−</button>
+
+        <button onclick="addToExpression('0')">0</button>
+        <button onclick="addToExpression('.')">.</button>
+        <button onclick="addToExpression('E')">EXP</button>
+        <button class="operator" onclick="addToExpression('+')">+</button>
+
+        <button class="equals" onclick="calculate()">=</button>
+
+    </section>
+
+    <!-- BARRA INFERIOR -->
+    <nav class="bottom-nav">
+        <button class="selected" onclick="showCalculator()">
+            🧮
+            <span>Calculadora</span>
+        </button>
+
+        <button onclick="alert('Sección de gráficos próximamente')">
+            📈
+            <span>Gráficos</span>
+        </button>
+
+        <button onclick="mostrarHistorial()">
+            📄
+            <span>Historial</span>
+        </button>
+
+        <button onclick="alert('Ajustes próximamente')">
+            ⚙️
+            <span>Ajustes</span>
+        </button>
+    </nav>
+
+</div>
+
+<!-- HISTORIAL -->
+<div id="historyPanel" class="history-panel">
+    <div class="history-header">
+        <h2>Historial</h2>
+        <button onclick="cerrarHistorial()">✕</button>
+    </div>
+
+    <div id="historyList">
+        <p>No hay operaciones todavía.</p>
+    </div>
+
+    <button class="delete-history" onclick="borrarHistorial()">
+        Borrar historial
+    </button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

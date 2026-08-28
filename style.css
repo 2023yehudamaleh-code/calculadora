@@ -1,0 +1,273 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e9edf2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    width: 390px;
+    max-width: 100%;
+    min-height: 750px;
+    background: #ffffff;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+
+header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid #eee;
+}
+
+header h1 {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.icon-btn {
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* DISPLAY */
+
+.display {
+    margin: 15px;
+    min-height: 155px;
+    border: 1px solid #d6d6d6;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: right;
+    position: relative;
+    background: #fafafa;
+}
+
+.modo {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#expression {
+    margin-top: 45px;
+    font-size: 32px;
+    min-height: 45px;
+    overflow-x: auto;
+}
+
+#result {
+    margin-top: 15px;
+    font-size: 21px;
+    color: #555;
+}
+
+/* ANGLE MODES */
+
+.angle-modes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0 20px 10px;
+    gap: 5px;
+}
+
+.angle-modes button {
+    border: none;
+    background: transparent;
+    font-size: 17px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.angle-modes .active {
+    color: #3678c9;
+    border-bottom: 3px solid #3678c9;
+}
+
+/* SCIENTIFIC */
+
+.scientific-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 10px 20px;
+}
+
+.scientific-buttons button {
+    height: 48px;
+    border: 1px solid #ddd;
+    background: #f8f8f8;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.scientific-buttons button:hover,
+.keypad button:hover {
+    background: #e9eef5;
+}
+
+.special {
+    color: #3678c9;
+}
+
+.alpha {
+    color: #d34b4b;
+}
+
+.clear {
+    color: #d34b4b;
+}
+
+/* KEYPAD */
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px 20px 15px;
+}
+
+.keypad button {
+    height: 55px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.keypad .operator {
+    font-size: 25px;
+}
+
+.equals {
+    grid-column: 1 / 5;
+    background: #eaf3ff !important;
+    border-color: #9fc5ed !important;
+    color: #2569a8;
+    font-size: 28px !important;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    height: 80px;
+    border-top: 1px solid #ddd;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.bottom-nav button {
+    border: none;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 22px;
+}
+
+.bottom-nav span {
+    font-size: 12px;
+}
+
+.bottom-nav .selected {
+    color: #3275c4;
+}
+
+/* HISTORIAL */
+
+.history-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    max-width: 90%;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 20px rgba(0,0,0,.2);
+    padding: 20px;
+    transition: .3s;
+    z-index: 10;
+}
+
+.history-panel.open {
+    right: 0;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.history-header button {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.history-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.history-expression {
+    color: #666;
+    font-size: 14px;
+}
+
+.history-result {
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+.delete-history {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #eee;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 420px) {
+
+    body {
+        align-items: flex-start;
+        background: white;
+    }
+
+    .app {
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+}
